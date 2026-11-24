@@ -64,6 +64,11 @@ export default function Footer() {
                   </button>
                 </li>
               ))}
+              <li>
+                <a href="#healthy" className="link-grow text-cream/90 hover:text-cream">
+                  Healthy Range
+                </a>
+              </li>
             </ul>
           </div>
 
