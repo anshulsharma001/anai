@@ -10,7 +10,7 @@ import { whatsappEnquiryLink } from '../lib/enquiry'
 import { gsap, MOTION_OK, useGSAP } from '../lib/gsap'
 import { introDone } from '../lib/intro'
 
-const STAGE = '(min-width: 81.25rem) and (min-height: 43.75rem)'
+const STAGE = '(min-width: 65.5rem) and (min-height: 33.75rem)'
 
 const headline = [
   { words: ['Thoughtfully', 'baked.'], className: 'text-cream' },
@@ -37,7 +37,7 @@ const props = [
   },
 ]
 
-// Decorative cookies and nuts (generated cut-outs) floating at different depths on the large-screen stage.
+// Decorative cookies and nuts (generated cut-outs) floating at different depths on the full stage (1300 × 700 and up).
 const floats = [
   {
     key: 'generated/swirl-almond',
@@ -109,7 +109,7 @@ function CookieLayer({ imageKey, alt, className = '' }) {
   return (
     <div
       data-hero-cookies
-      className={`pointer-events-none absolute bottom-0 left-1/2 aspect-[2336/1744] h-full origin-bottom -translate-x-1/2 stage:left-[55%] stage:h-[60%] ${className}`}
+      className={`pointer-events-none absolute bottom-0 left-1/2 aspect-[2336/1744] h-full origin-bottom -translate-x-1/2 stage:left-[55%] stage:h-[60%] stage-narrow:left-[62%] ${className}`}
     >
       <ResponsiveImage
         data-hero-img
@@ -219,7 +219,7 @@ export default function Hero() {
       >
         <div aria-hidden="true" data-hero-light className="pointer-events-none absolute inset-0 z-0">
           <div className="absolute left-1/2 top-[-18%] h-[70%] w-[90%] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(201_138_43/0.2),transparent)]" />
-          <div className="absolute bottom-[-10%] left-1/2 h-[70%] w-[80%] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(226_180_103/0.16),transparent)] stage:left-[55%]" />
+          <div className="absolute bottom-[-10%] left-1/2 h-[70%] w-[80%] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(226_180_103/0.16),transparent)] stage:left-[55%] stage-narrow:left-[62%]" />
         </div>
         <div
           aria-hidden="true"
@@ -227,7 +227,7 @@ export default function Hero() {
           className="pointer-events-none absolute left-0 top-0 z-0 size-[44rem] rounded-full bg-[radial-gradient(closest-side,rgb(226_180_103/0.12),transparent)] opacity-0"
         />
 
-        <div className="relative z-[28] px-5 pt-40 text-center md:pt-44 stage:pt-[max(9.5rem,18vh)] stage-short:pt-[8.25rem]">
+        <div className="relative z-[28] px-5 pt-40 text-center md:pt-44 stage:pt-[max(9.5rem,18vh)] stage-short:pt-[8.25rem] stage-tiny:pt-[7.5rem]">
           <p data-hero-eyebrow className="eyebrow justify-center text-amber-soft">
             <span aria-hidden="true" className="h-px w-8 bg-current opacity-60 sm:w-12" />
             <span>
@@ -235,7 +235,11 @@ export default function Hero() {
             </span>
             <span aria-hidden="true" className="h-px w-8 bg-current opacity-60 sm:w-12" />
           </p>
-          <h1 id="hero-title" data-hero-title className="display-stage mx-auto mt-7 max-w-[92rem] stage-short:mt-5">
+          <h1
+            id="hero-title"
+            data-hero-title
+            className="display-stage mx-auto mt-7 max-w-[92rem] stage-short:mt-5 stage-tiny:mt-3"
+          >
             <span className="sr-only">Thoughtfully baked. Beautifully shared.</span>
             <span aria-hidden="true" className="block">
               {headline.map((line) => (
@@ -262,18 +266,18 @@ export default function Hero() {
 
         <div
           data-hero-copy-block
-          className="relative z-40 mx-auto mt-9 max-w-5xl px-5 text-center stage:absolute stage:bottom-[max(2.5rem,6vh)] stage:left-[clamp(1.25rem,5vw,4.5rem)] stage:mx-0 stage:mt-0 stage:w-[20rem] stage:px-0 stage:text-left stage-short:bottom-[max(1.75rem,4vh)] stage-short:w-[34rem]"
+          className="relative z-40 mx-auto mt-9 max-w-5xl px-5 text-center stage:absolute stage:bottom-[max(2.5rem,6vh)] stage:left-[clamp(1.25rem,5vw,4.5rem)] stage:mx-0 stage:mt-0 stage:w-[20rem] stage:px-0 stage:text-left stage-short:bottom-[max(1.75rem,4vh)] stage-short:w-[min(34rem,46vw)] stage-tiny:bottom-5"
         >
           <p
             data-hero-copy
-            className="body-copy mx-auto max-w-2xl text-sand stage:mx-0 stage-short:max-w-md stage-short:text-[0.95rem] stage-short:leading-relaxed"
+            className="body-copy mx-auto max-w-2xl text-sand stage:mx-0 stage-short:max-w-md stage-short:text-[0.95rem] stage-short:leading-relaxed stage-tiny:text-[0.86rem] stage-tiny:leading-snug"
           >
             Crisp, buttery cookies for every budget — in everyday trays, family jars, premium gift boxes and
             tulle-wrapped hampers.
           </p>
           <p
             data-hero-copy
-            className="mt-4 text-[0.72rem] font-medium uppercase tracking-[0.14em] text-amber-soft stage-short:mt-3"
+            className="mt-4 text-[0.72rem] font-medium uppercase tracking-[0.14em] text-amber-soft stage-short:mt-3 stage-tiny:mt-2 stage-tiny:text-[0.64rem]"
           >
             {[
               `${products.length} products`,
@@ -292,7 +296,7 @@ export default function Hero() {
           </p>
           <div
             data-hero-copy
-            className="mx-auto mt-7 flex flex-col items-stretch gap-3 sm:max-w-sm lg:max-w-none lg:flex-row lg:justify-center stage:mx-0 stage:flex-col stage:items-stretch stage-short:mt-5 stage-short:flex-row stage-short:flex-wrap stage-short:justify-start stage-short:gap-2.5 [&>a]:whitespace-nowrap stage-short:[&>a]:min-h-11 stage-short:[&>a]:px-4 stage-short:[&>a]:text-[0.68rem] stage-short:[&>a]:tracking-[0.14em] stage-short:[&>a.btn-outline]:bg-roast/80"
+            className="mx-auto mt-7 flex flex-col items-stretch gap-3 sm:max-w-sm lg:max-w-none lg:flex-row lg:justify-center stage:mx-0 stage:flex-col stage:items-stretch stage-short:mt-5 stage-tiny:mt-3 stage-short:flex-row stage-short:flex-wrap stage-short:justify-start stage-short:gap-2.5 [&>a]:whitespace-nowrap stage-short:[&>a]:min-h-11 stage-short:[&>a]:px-4 stage-short:[&>a]:text-[0.68rem] stage-short:[&>a]:tracking-[0.14em] stage-tiny:[&>a]:min-h-10 stage-tiny:[&>a]:px-3.5 stage-tiny:[&>a]:text-[0.62rem] stage-narrow:[&>a]:px-3.5 stage-narrow:[&>a]:text-[0.64rem] stage-short:[&>a.btn-outline]:bg-roast/80"
           >
             <Button href="#products">Explore Our Collection</Button>
             <Button variant="outline" whatsapp {...whatsappEnquiryLink({ bulk: true })}>
@@ -348,7 +352,7 @@ export default function Hero() {
               data-hero-float-wrap
               data-travel={travel}
               data-spin={spin}
-              className={`pointer-events-none absolute hidden stage:block ${layer} ${place}`}
+              className={`pointer-events-none absolute hidden stage-full:block ${layer} ${place}`}
             >
               <div data-hero-float data-depth={depth}>
                 <ResponsiveImage
@@ -379,7 +383,7 @@ export default function Hero() {
 
         <div
           data-hero-aside
-          className="absolute bottom-[max(2.5rem,6vh)] right-[clamp(1.25rem,5vw,4.5rem)] z-40 hidden flex-col items-end gap-6 stage:flex"
+          className="absolute bottom-[max(2.5rem,6vh)] right-[calc(clamp(1.25rem,5vw,4.5rem)+4rem)] z-40 hidden flex-col items-end gap-6 stage:flex"
         >
           <a
             href="#products"

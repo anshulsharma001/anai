@@ -17,8 +17,10 @@ and checkout are deliberately absent: the catalogue lists prices and availabilit
 ## Motion design
 
 - **Preloader:** wordmark reveal with a counter that waits for the hero images (first visit per session only).
-- **Hero:** a pinned scene with floating cookies and nuts on screens of at least 1300 × 700 (700–819 px-tall screens
-  get a wider, shorter copy block with side-by-side buttons so nothing overlaps); smaller screens get a stacked hero. Letters rise into place; the cookies rise towards the camera on scroll, with the headline kept in front
+- **Hero:** a pinned, layered scene with the gift boxes beside the headline on screens of at least 1048 × 540, and
+  the floating cookies and nuts too from 1300 × 700. Screens under 820 px tall get a wider, shorter copy block with
+  side-by-side buttons, under 640 px tighter type still, and under 1300 px wide the cookie photo moves right, so
+  nothing overlaps (`stage-*` variants in `index.css`). Smaller screens get a stacked hero. Letters rise into place; the cookies rise towards the camera on scroll, with the headline kept in front
   of them so it stays readable. Gift boxes and floating cookies and nuts drift with the pointer at different depths,
   clear of the copy. The copy block lists the range at a glance (16 products, 5 collections, 200 g – 1 kg packs,
   flexible bulk pricing) with Explore, WhatsApp and Download Catalogue buttons.
